@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tencent AI — Case Study 07 · AI Platform Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:      #030D09;
+  --surface: #061410;
+  --card:    #0A1E17;
+  --border:  #112B1F;
+  --jade:    #0FA86A;
+  --wechat:  #07C160;
+  --gold:    #C8A84B;
+  --teal:    #14B8A6;
+  --cream:   #E8F5EE;
+  --muted:   #2D5C43;
+  --text:    #85B89A;
+  --dim:     #1A3B2A;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── HERO ────────────────────────────────────────────── */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Sky gradient behind skyline */
+.hero-sky{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,   #071f14 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 15% 40%,   #04150d 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 85% 60%,   #051710 0%, transparent 50%),
+    linear-gradient(180deg, #050F09 0%, #020A06 60%, #010603 100%);
+}
+
+/* Stars */
+.hero-sky::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 12%  8%, rgba(200,168,75,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 28% 15%, rgba(200,168,75,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45%  6%, rgba(200,168,75,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 62% 12%, rgba(200,168,75,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78%  9%, rgba(200,168,75,.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 18%, rgba(200,168,75,.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at  5% 22%, rgba(200,168,75,.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 25%, rgba(200,168,75,.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 20%, rgba(200,168,75,.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 4%, rgba(255,255,220,.7) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 20% 3%, rgba(255,255,220,.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 7%, rgba(255,255,220,.7) 0%, transparent 100%);
+}
+
+/* Orbs — city light glow */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:1;}
+.o1{width:600px;height:300px;background:#0fa86a0a;bottom:38%;left:-80px;animation:city-glow 9s ease-in-out infinite alternate;}
+.o2{width:400px;height:200px;background:#07c1600b;bottom:35%;right:-60px;animation:city-glow 7s ease-in-out infinite alternate-reverse;}
+.o3{width:350px;height:180px;background:#c8a84b08;bottom:42%;left:30%;animation:city-glow 11s ease-in-out infinite alternate;}
+@keyframes city-glow{0%{opacity:.6;}100%{opacity:1;}}
+
+/* ── SHENZHEN SKYLINE SVG ──────────────────────────────── */
+.skyline-wrap{
+  position:absolute;bottom:0;left:0;right:0;
+  height:55%;z-index:2;
+  pointer-events:none;
+}
+.skyline-wrap svg{width:100%;height:100%;display:block;}
+
+/* Neon grid on ground */
+.ground-grid{
+  position:absolute;bottom:0;left:0;right:0;height:80px;z-index:3;
+  background:linear-gradient(180deg,transparent 0%,rgba(7,193,96,.06) 100%);
+}
+.ground-grid::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(7,193,96,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(7,193,96,.08) 1px,transparent 1px);
+  background-size:60px 20px;
+  perspective:200px;
+  transform:perspective(200px) rotateX(30deg);
+  transform-origin:bottom;
+}
+
+/* ── HERO CONTENT ─────────────────────────────────────── */
+.hero-content{
+  position:relative;z-index:4;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  padding:60px 88px 0;
+  flex:1;
+}
+
+.badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(15,168,106,.1);border:1px solid rgba(15,168,106,.22);
+  border-radius:100px;padding:7px 18px;
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--jade);
+  margin-bottom:28px;width:fit-content;
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--wechat);animation:pulse-dot 2.2s ease-in-out infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(7,193,96,.4);}50%{opacity:.4;box-shadow:0 0 8px 4px rgba(7,193,96,.0);}}
+
+.eyebrow{font-family:'Syne',sans-serif;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+
+/* Logo + title */
+.logo-title-row{display:flex;align-items:center;gap:24px;margin-bottom:16px;flex-wrap:wrap;}
+
+.hero-title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:.88;letter-spacing:-.03em;}
+.hero-title .t1{font-size:clamp(68px,9.5vw,128px);color:var(--cream);display:block;}
+.hero-title .t2{
+  font-size:clamp(22px,3vw,40px);font-style:italic;
+  background:linear-gradient(110deg,#0fa86a,#07c160,#c8a84b);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;margin-top:6px;
+}
+
+.hero-sub{
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17px;color:var(--muted);font-style:italic;
+  line-height:1.8;max-width:560px;margin:22px 0 36px;font-weight:300;
+}
+
+/* Meta row */
+.meta-row{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;width:fit-content;}
+.meta-cell{padding:12px 20px;border-right:1px solid var(--border);}
+.meta-cell:last-child{border-right:none;}
+.mc-l{font-family:'Syne',sans-serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.mc-v{font-family:'Syne',sans-serif;font-size:12.5px;font-weight:700;color:var(--cream);}
+
+/* Floating stats — top right */
+.hero-stats{
+  position:absolute;top:60px;right:88px;z-index:5;
+  display:flex;flex-direction:column;gap:14px;
+}
+.stat-card{
+  background:rgba(6,20,16,.88);backdrop-filter:blur(24px);
+  border:1px solid var(--border);border-radius:14px;padding:20px 26px;
+  min-width:220px;position:relative;overflow:hidden;
+  transition:transform .35s,border-color .35s;
+}
+.stat-card:hover{transform:translateX(-5px);border-color:rgba(15,168,106,.35);}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--jade),var(--gold));
+}
+.stat-num{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:38px;font-weight:400;line-height:1;
+  background:linear-gradient(120deg,var(--jade),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-desc{font-family:'Syne',sans-serif;font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.07em;text-transform:uppercase;line-height:1.4;}
+
+/* HQ label on skyline */
+.hq-label{
+  position:absolute;bottom:52%;left:50%;transform:translateX(-50%);
+  z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.hq-pin{
+  background:rgba(6,20,16,.9);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,168,106,.35);border-radius:8px;
+  padding:6px 14px;
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  color:var(--jade);letter-spacing:.12em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.hq-line{width:1px;height:30px;background:linear-gradient(180deg,var(--jade),transparent);}
+
+/* ── LAYOUT ──────────────────────────────────────────── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 88px;position:relative;z-index:2;}
+.sec{padding:80px 0;border-bottom:1px solid var(--border);}
+.sec:last-child{border-bottom:none;}
+
+.slabel{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--jade);margin-bottom:14px;
+}
+.slabel::before{
+  content:'';flex:0 0 28px;height:1px;
+  background:linear-gradient(90deg,var(--jade),var(--gold));
+}
+
+.sh{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:clamp(24px,2.8vw,32px);font-weight:400;
+  color:var(--cream);letter-spacing:-.02em;line-height:1.2;margin-bottom:28px;
+}
+
+.p{
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17.5px;color:var(--text);line-height:1.88;
+  text-align:justify;max-width:740px;margin-bottom:20px;font-weight:300;
+}
+
+.hl{
+  border-left:3px solid var(--jade);
+  padding:22px 30px;
+  background:linear-gradient(90deg,rgba(15,168,106,.07) 0%,rgba(15,168,106,.02) 100%);
+  border-radius:0 10px 10px 0;margin:28px 0;
+}
+.hl p{
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:17.5px;color:var(--cream);font-style:italic;line-height:1.8;font-weight:300;
+}
+
+/* ── CARDS ───────────────────────────────────────────── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:28px 0;}
+
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;
+  transition:border-color .35s,transform .35s;
+}
+.card:hover{border-color:rgba(15,168,106,.3);transform:translateY(-3px);}
+
+.card-icon{
+  width:44px;height:44px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:16px;
+}
+.ic-jade{background:rgba(15,168,106,.15);}
+.ic-gold{background:rgba(200,168,75,.15);}
+.ic-dim {background:rgba(17,43,31,.6);}
+
+.card-t{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;color:var(--cream);margin-bottom:10px;}
+.card-p{font-family:'Source Serif 4',Georgia,serif;font-size:16px;color:var(--muted);line-height:1.75;font-weight:300;text-align:justify;}
+
+/* ── ECOSYSTEM DIAGRAM ───────────────────────────────── */
+.eco{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:44px;margin:28px 0;position:relative;overflow:hidden;
+}
+.eco::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 55% at 50% 50%,rgba(15,168,106,.06) 0%,transparent 70%);
+}
+.eco-title{font-family:'Syne',sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:32px;text-align:center;}
+
+/* WeChat hub at centre */
+.eco-center-row{display:flex;align-items:center;justify-content:center;margin-bottom:28px;position:relative;z-index:1;}
+.eco-hub{
+  width:130px;height:130px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(15,168,106,.22),rgba(7,193,96,.15));
+  border:2px solid rgba(15,168,106,.5);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:eco-pulse 4s ease-in-out infinite;
+  position:relative;
+}
+@keyframes eco-pulse{0%,100%{box-shadow:0 0 0 0 rgba(15,168,106,.3);}50%{box-shadow:0 0 0 18px rgba(15,168,106,.0);}}
+.eco-hub-icon{font-size:32px;margin-bottom:6px;}
+.eco-hub-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--jade);text-align:center;}
+.eco-hub-sub{font-family:'Syne',sans-serif;font-size:10px;color:var(--muted);text-align:center;margin-top:2px;letter-spacing:.08em;text-transform:uppercase;}
+
+/* Spokes */
+.eco-spokes{
+  position:absolute;top:50%;left:50%;width:1px;height:1px;
+}
+.spoke{
+  position:absolute;width:80px;height:1px;
+  background:linear-gradient(90deg,rgba(15,168,106,.5),rgba(15,168,106,.1));
+  transform-origin:left center;
+}
+
+.eco-nodes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:1;}
+.eco-node{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:16px;text-align:center;transition:border-color .3s;
+}
+.eco-node:hover{border-color:rgba(15,168,106,.3);}
+.eco-node-icon{font-size:22px;margin-bottom:8px;}
+.eco-node-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--cream);margin-bottom:4px;}
+.eco-node-desc{font-family:'Source Serif 4',Georgia,serif;font-size:13.5px;color:var(--muted);line-height:1.55;font-weight:300;}
+
+.eco-connector{width:2px;height:22px;background:linear-gradient(180deg,rgba(15,168,106,.5),rgba(15,168,106,.1));margin:0 auto 0;}
+
+/* ── PULL QUOTE ──────────────────────────────────────── */
+.pq-full{
+  position:relative;padding:80px 88px;text-align:center;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:linear-gradient(160deg,rgba(15,168,106,.06) 0%,rgba(200,168,75,.04) 50%,rgba(15,168,106,.03) 100%);
+  overflow:hidden;
+}
+.pq-full::before{
+  content:'\201C';
+  position:absolute;top:-30px;right:10%;
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:220px;font-weight:400;color:var(--jade);opacity:.07;line-height:1;pointer-events:none;
+}
+.pq-full blockquote p{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:clamp(19px,2.6vw,26px);font-style:italic;font-weight:400;
+  color:var(--cream);line-height:1.5;max-width:800px;
+  margin:0 auto 18px;letter-spacing:-.01em;
+}
+.pq-full cite{font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-style:normal;}
+
+/* ── COMPARISON TABLE ────────────────────────────────── */
+.cmp-wrap{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;margin:28px 0;
+}
+.cmp-head{
+  display:grid;grid-template-columns:160px 1fr 1fr 1fr;
+  background:rgba(15,168,106,.08);border-bottom:1px solid var(--border);
+}
+.cmp-hc{
+  padding:14px 18px;
+  font-family:'Syne',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+.cmp-hc:nth-child(1){color:var(--muted);}
+.cmp-hc:nth-child(2){color:var(--jade);}
+.cmp-hc:nth-child(3){color:#F0A500;}
+.cmp-hc:nth-child(4){color:#20DDBB;}
+
+.cmp-row{
+  display:grid;grid-template-columns:160px 1fr 1fr 1fr;
+  border-bottom:1px solid var(--border);transition:background .2s;
+}
+.cmp-row:last-child{border-bottom:none;}
+.cmp-row:hover{background:rgba(15,168,106,.04);}
+
+.cmp-cell{
+  padding:14px 18px;
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:15px;line-height:1.55;font-weight:300;vertical-align:top;
+}
+.cmp-cell:nth-child(1){font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.cmp-cell:nth-child(2){color:var(--jade);}
+.cmp-cell:nth-child(3){color:#C4923A;}
+.cmp-cell:nth-child(4){color:#20DDBB;}
+
+/* ── TAKEAWAY ────────────────────────────────────────── */
+.takeaway{
+  position:relative;padding:88px;overflow:hidden;
+}
+.takeaway::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 65% 65% at 15% 50%,rgba(15,168,106,.09) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 50%,rgba(200,168,75,.06) 0%,transparent 55%);
+}
+.takeaway::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--jade),var(--gold),transparent);
+}
+.tk-label{font-family:'Syne',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--jade);margin-bottom:22px;position:relative;}
+.tk-text{
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:clamp(21px,2.8vw,30px);font-weight:400;font-style:italic;
+  color:var(--cream);line-height:1.4;max-width:860px;margin-bottom:36px;position:relative;
+}
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;position:relative;}
+.tag{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 16px;border-radius:100px;border:1px solid;
+}
+.tg-j{color:var(--jade);border-color:rgba(15,168,106,.35);background:rgba(15,168,106,.09);}
+.tg-g{color:var(--gold);border-color:rgba(200,168,75,.35);background:rgba(200,168,75,.09);}
+.tg-m{color:var(--muted);border-color:rgba(45,92,67,.5);background:rgba(45,92,67,.15);}
+
+/* ── CITY LABEL STRIP ────────────────────────────────── */
+.city-strip{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 88px;
+  background:linear-gradient(90deg,rgba(15,168,106,.06) 0%,rgba(200,168,75,.04) 50%,rgba(15,168,106,.04) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.city-item{text-align:center;}
+.city-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--cream);}
+.city-role{font-family:'Source Serif 4',Georgia,serif;font-size:13px;color:var(--muted);font-style:italic;}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+.footer{
+  padding:52px 88px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;
+}
+.f-brand{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--cream);letter-spacing:.1em;}
+.f-brand span{background:linear-gradient(90deg,var(--jade),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.f-sub{font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);margin-top:5px;}
+.f-nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;}
+.f-nav a{font-family:'Syne',sans-serif;font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s;}
+.f-nav a:hover,.f-nav a.on{color:var(--jade);}
+.f-refs{font-family:'Source Serif 4',Georgia,serif;font-size:13.5px;color:var(--muted);line-height:1.9;max-width:380px;font-weight:300;}
+.f-refs strong{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);display:block;margin-bottom:7px;}
+
+.viz{height:1px;background:linear-gradient(90deg,transparent,var(--jade),var(--gold),transparent);opacity:.3;}
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:960px){
+  .hero-content,.wrap,.takeaway,.footer,.city-strip,.pq-full{padding-left:28px;padding-right:28px;}
+  .hero-stats{display:none;}
+  .hq-label{display:none;}
+  .two-col,.three-col,.eco-nodes{grid-template-columns:1fr;}
+  .cmp-head,.cmp-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════ HERO + SKYLINE -->
+<header>
+  <div class="hero">
+    <div class="hero-sky"></div>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+
+    <!-- SHENZHEN SKYLINE SVG -->
+    <div class="skyline-wrap">
+      <svg viewBox="0 0 1440 420" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="bld1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0A2318"/><stop offset="1" stop-color="#061410"/></linearGradient>
+          <linearGradient id="bld2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0D2B1E"/><stop offset="1" stop-color="#071A0E"/></linearGradient>
+          <linearGradient id="glow-j" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0fa86a" stop-opacity="0.9"/><stop offset="1" stop-color="#07c160" stop-opacity="0.3"/></linearGradient>
+          <linearGradient id="glow-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c8a84b" stop-opacity="0.7"/><stop offset="1" stop-color="#c8a84b" stop-opacity="0.1"/></linearGradient>
+          <filter id="glow-fx"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="soft-glow"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- Ground / water reflection -->
+        <rect x="0" y="380" width="1440" height="40" fill="#040E08"/>
+        <rect x="0" y="385" width="1440" height="2" fill="rgba(15,168,106,0.12)"/>
+
+        <!-- FAR BACKGROUND buildings — darkest -->
+        <rect x="0"    y="260" width="60"  height="160" fill="#061008"/>
+        <rect x="55"   y="280" width="45"  height="140" fill="#071209"/>
+        <rect x="95"   y="240" width="55"  height="180" fill="#06100A"/>
+        <rect x="145"  y="270" width="40"  height="150" fill="#071209"/>
+        <rect x="1245" y="260" width="55"  height="160" fill="#06100A"/>
+        <rect x="1295" y="240" width="60"  height="180" fill="#071209"/>
+        <rect x="1350" y="270" width="50"  height="150" fill="#06100A"/>
+        <rect x="1395" y="255" width="45"  height="165" fill="#071209"/>
+
+        <!-- MID buildings — medium depth -->
+        <!-- Left cluster -->
+        <rect x="10"  y="200" width="50"  height="220" fill="url(#bld1)"/>
+        <rect x="55"  y="220" width="38"  height="200" fill="url(#bld2)"/>
+        <rect x="88"  y="180" width="52"  height="240" fill="url(#bld1)"/>
+        <rect x="135" y="210" width="44"  height="210" fill="url(#bld2)"/>
+        <rect x="174" y="190" width="40"  height="230" fill="url(#bld1)"/>
+        <!-- Right cluster -->
+        <rect x="1220" y="200" width="50"  height="220" fill="url(#bld1)"/>
+        <rect x="1265" y="220" width="38"  height="200" fill="url(#bld2)"/>
+        <rect x="1298" y="180" width="52"  height="240" fill="url(#bld1)"/>
+        <rect x="1345" y="210" width="44"  height="210" fill="url(#bld2)"/>
+        <rect x="1384" y="190" width="45"  height="230" fill="url(#bld1)"/>
+
+        <!-- TENCENT SEAFRONT HEADQUARTER — Tall tower centre-left -->
+        <!-- Tencent HQ (two towers) — Shenzhen Binhai -->
+        <!-- Tower A -->
+        <rect x="490" y="60" width="68" height="360" fill="#0C2018"/>
+        <rect x="492" y="62" width="64" height="356" fill="url(#bld2)"/>
+        <!-- Windows Tower A -->
+        <rect x="498" y="80"  width="8" height="6" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="512" y="80"  width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="526" y="80"  width="8" height="6" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="540" y="80"  width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="498" y="94"  width="8" height="6" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="512" y="94"  width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="526" y="94"  width="8" height="6" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="540" y="94"  width="8" height="6" fill="rgba(200,168,75,0.3)" rx="1"/>
+        <rect x="498" y="108" width="8" height="6" fill="rgba(15,168,106,0.35)" rx="1"/>
+        <rect x="512" y="108" width="8" height="6" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="526" y="108" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="540" y="108" width="8" height="6" fill="rgba(15,168,106,0.35)" rx="1"/>
+        <!-- More window rows -->
+        <rect x="498" y="122" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="512" y="122" width="8" height="6" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="526" y="122" width="8" height="6" fill="rgba(200,168,75,0.3)" rx="1"/>
+        <rect x="540" y="122" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="498" y="136" width="8" height="6" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="512" y="136" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="526" y="136" width="8" height="6" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="540" y="136" width="8" height="6" fill="rgba(200,168,75,0.3)" rx="1"/>
+        <!-- Spire -->
+        <rect x="519" y="42" width="4" height="20" fill="rgba(15,168,106,0.7)"/>
+        <circle cx="521" cy="40" r="3" fill="rgba(15,168,106,0.9)" filter="url(#glow-fx)"/>
+
+        <!-- Tower B (slightly shorter, adjacent) -->
+        <rect x="565" y="90" width="62" height="330" fill="#0B1E16"/>
+        <rect x="567" y="92" width="58" height="326" fill="url(#bld1)"/>
+        <rect x="572" y="108" width="8" height="6" fill="rgba(15,168,106,0.35)" rx="1"/>
+        <rect x="586" y="108" width="8" height="6" fill="rgba(200,168,75,0.3)" rx="1"/>
+        <rect x="600" y="108" width="8" height="6" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="572" y="122" width="8" height="6" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="586" y="122" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="600" y="122" width="8" height="6" fill="rgba(15,168,106,0.35)" rx="1"/>
+        <rect x="572" y="136" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="586" y="136" width="8" height="6" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="600" y="136" width="8" height="6" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <!-- Connecting bridge -->
+        <rect x="558" y="200" width="7" height="30" fill="rgba(15,168,106,0.2)"/>
+
+        <!-- KINGKEY 100 — tallest tower far right of centre -->
+        <rect x="820" y="20" width="72" height="400" fill="#0C2018"/>
+        <rect x="822" y="22" width="68" height="398" fill="url(#bld2)"/>
+        <!-- Tapered top -->
+        <polygon points="822,22 856,5 890,22" fill="#0E2820"/>
+        <rect x="853" y="0" width="6" height="24" fill="rgba(200,168,75,0.6)"/>
+        <circle cx="856" cy="0" r="4" fill="rgba(200,168,75,0.9)" filter="url(#soft-glow)"/>
+        <!-- Windows -->
+        <rect x="830" y="40"  width="9" height="7" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="846" y="40"  width="9" height="7" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="862" y="40"  width="9" height="7" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="878" y="40"  width="9" height="7" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="830" y="55"  width="9" height="7" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="846" y="55"  width="9" height="7" fill="rgba(200,168,75,0.3)" rx="1"/>
+        <rect x="862" y="55"  width="9" height="7" fill="rgba(15,168,106,0.35)" rx="1"/>
+        <rect x="878" y="55"  width="9" height="7" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="830" y="70"  width="9" height="7" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="846" y="70"  width="9" height="7" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="862" y="70"  width="9" height="7" fill="rgba(200,168,75,0.3)" rx="1"/>
+        <rect x="878" y="70"  width="9" height="7" fill="rgba(15,168,106,0.35)" rx="1"/>
+        <rect x="830" y="85"  width="9" height="7" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="846" y="85"  width="9" height="7" fill="rgba(15,168,106,0.3)" rx="1"/>
+        <rect x="862" y="85"  width="9" height="7" fill="rgba(15,168,106,0.4)" rx="1"/>
+        <rect x="878" y="85"  width="9" height="7" fill="rgba(200,168,75,0.3)" rx="1"/>
+
+        <!-- PING AN FINANCE CENTRE — tallest, dramatic slender tower -->
+        <rect x="1010" y="10" width="62" height="410" fill="#0C2018"/>
+        <rect x="1012" y="12" width="58" height="408" fill="url(#bld2)"/>
+        <polygon points="1012,12 1041,0 1070,12" fill="#0E2820"/>
+        <rect x="1038" y="0" width="6" height="16" fill="rgba(15,168,106,0.8)"/>
+        <circle cx="1041" cy="0" r="5" fill="rgba(15,168,106,1)" filter="url(#soft-glow)"/>
+        <!-- Windows -->
+        <rect x="1018" y="28"  width="9" height="7" fill="rgba(15,168,106,0.5)" rx="1"/>
+        <rect x="1034" y="28"  width="9" height="7" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="1050" y="28"  width="9" height="7" fill="rgba(15,168,106,0.45)" rx="1"/>
+        <rect x="1018" y="43"  width="9" height="7" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="1034" y="43"  width="9" height="7" fill="rgba(15,168,106,0.5)" rx="1"/>
+        <rect x="1050" y="43"  width="9" height="7" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="1018" y="58"  width="9" height="7" fill="rgba(15,168,106,0.45)" rx="1"/>
+        <rect x="1034" y="58"  width="9" height="7" fill="rgba(200,168,75,0.4)" rx="1"/>
+        <rect x="1050" y="58"  width="9" height="7" fill="rgba(15,168,106,0.5)" rx="1"/>
+        <rect x="1018" y="73"  width="9" height="7" fill="rgba(200,168,75,0.35)" rx="1"/>
+        <rect x="1034" y="73"  width="9" height="7" fill="rgba(15,168,106,0.45)" rx="1"/>
+        <rect x="1050" y="73"  width="9" height="7" fill="rgba(15,168,106,0.4)" rx="1"/>
+
+        <!-- Medium towers — spread across -->
+        <rect x="210"  y="170" width="55" height="250" fill="url(#bld1)"/>
+        <rect x="260"  y="190" width="48" height="230" fill="url(#bld2)"/>
+        <rect x="303"  y="150" width="60" height="270" fill="url(#bld1)"/>
+        <rect x="358"  y="175" width="52" height="245" fill="url(#bld2)"/>
+        <rect x="405"  y="160" width="58" height="260" fill="url(#bld1)"/>
+        <rect x="458"  y="180" width="38" height="240" fill="url(#bld2)"/>
+
+        <rect x="635"  y="140" width="65" height="280" fill="url(#bld1)"/>
+        <rect x="695"  y="165" width="55" height="255" fill="url(#bld2)"/>
+        <rect x="745"  y="150" width="48" height="270" fill="url(#bld1)"/>
+        <rect x="788"  y="170" width="38" height="250" fill="url(#bld2)"/>
+
+        <rect x="895"  y="160" width="58" height="260" fill="url(#bld1)"/>
+        <rect x="948"  y="145" width="52" height="275" fill="url(#bld2)"/>
+        <rect x="995"  y="170" width="20" height="250" fill="url(#bld1)"/>
+
+        <rect x="1075" y="155" width="55" height="265" fill="url(#bld1)"/>
+        <rect x="1125" y="175" width="48" height="245" fill="url(#bld2)"/>
+        <rect x="1168" y="160" width="58" height="260" fill="url(#bld1)"/>
+        <rect x="1220" y="175" width="52" height="245" fill="url(#bld2)"/>
+
+        <!-- Water reflections -->
+        <rect x="0" y="382" width="1440" height="38" fill="rgba(4,14,8,0.9)"/>
+        <rect x="490" y="384" width="68" height="36" fill="rgba(15,168,106,0.04)"/>
+        <rect x="820" y="384" width="72" height="36" fill="rgba(200,168,75,0.03)"/>
+        <rect x="1010" y="384" width="62" height="36" fill="rgba(15,168,106,0.04)"/>
+
+        <!-- Atmospheric haze at ground -->
+        <rect x="0" y="340" width="1440" height="60" fill="url(#haze)"/>
+        <defs>
+          <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="rgba(3,13,9,0)" offset="0"/>
+            <stop stop-color="rgba(3,13,9,0.7)" offset="1"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- HQ pin label -->
+    <div class="hq-label" style="bottom:53%;left:34%">
+      <div class="hq-pin">Tencent HQ — Shenzhen</div>
+      <div class="hq-line"></div>
+    </div>
+
+    <div class="ground-grid"></div>
+
+    <!-- Floating stat cards -->
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">1.3B+</div>
+        <div class="stat-desc">WeChat monthly active users — primary AI distribution layer</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$48B</div>
+        <div class="stat-desc">Tencent Cloud and AI revenue, 2024 estimate</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100+</div>
+        <div class="stat-desc">AI-related strategic portfolio investments globally</div>
+      </div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <div class="badge"><span class="badge-dot"></span>Case Study 07 · Chinese Platform Series</div>
+      <div class="eyebrow">AI Platform Strategy · Comparative Case Study Gallery · February 2026</div>
+
+      <div class="logo-title-row">
+        <!-- Tencent logo SVG — stylised penguin-inspired mark -->
+        <svg width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tencent AI logo">
+          <rect width="70" height="70" rx="18" fill="rgba(15,168,106,0.1)" stroke="rgba(15,168,106,0.3)" stroke-width="1.5"/>
+          <!-- Tencent-inspired layered rings — platform ecosystem visual -->
+          <circle cx="35" cy="35" r="26" stroke="rgba(15,168,106,0.25)" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="35" cy="35" r="19" stroke="rgba(15,168,106,0.4)" stroke-width="1.5"/>
+          <circle cx="35" cy="35" r="12" fill="rgba(15,168,106,0.15)" stroke="rgba(15,168,106,0.6)" stroke-width="1.5"/>
+          <!-- WeChat-inspired two overlapping chat bubbles -->
+          <ellipse cx="32" cy="33" rx="9" ry="7" fill="rgba(15,168,106,0.35)" stroke="rgba(15,168,106,0.7)" stroke-width="1"/>
+          <ellipse cx="39" cy="37" rx="7" ry="5.5" fill="rgba(7,193,96,0.3)" stroke="rgba(7,193,96,0.6)" stroke-width="1"/>
+          <!-- Centre dot -->
+          <circle cx="35" cy="35" r="3" fill="#07C160"/>
+        </svg>
+
+        <h1 class="hero-title">
+          <span class="t1">TENCENT</span>
+          <span class="t2">AI · Shenzhen, China</span>
+        </h1>
+      </div>
+
+      <p class="hero-sub">
+        Where artificial intelligence disappears into infrastructure. How Tencent embedded AI across WeChat, payments, gaming, and cloud to reach over a billion users — not through AI product launches, but through the quiet augmentation of services they already depended on.
+      </p>
+
+      <div class="meta-row">
+        <div class="meta-cell">
+          <div class="mc-l">Developer</div>
+          <div class="mc-v">Tencent Holdings Ltd.</div>
+        </div>
+        <div class="meta-cell">
+          <div class="mc-l">Headquarters</div>
+          <div class="mc-v">Shenzhen, China</div>
+        </div>
+        <div class="meta-cell">
+          <div class="mc-l">Primary Market</div>
+          <div class="mc-v">China · Southeast Asia</div>
+        </div>
+        <div class="meta-cell">
+          <div class="mc-l">Platform Type</div>
+          <div class="mc-v">Ecosystem-Embedded AI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════ CITY STRIP -->
+<div class="city-strip">
+  <div class="city-item"><div class="city-name">Shenzhen</div><div class="city-role">Tencent Global HQ — Nanshan District</div></div>
+  <div class="city-item"><div class="city-name">Beijing</div><div class="city-role">Policy Coordination &amp; Regulatory Affairs</div></div>
+  <div class="city-item"><div class="city-name">Shanghai</div><div class="city-role">Financial Services AI &amp; Enterprise Cloud</div></div>
+  <div class="city-item"><div class="city-name">Singapore</div><div class="city-role">Southeast Asia Cloud &amp; Gaming Expansion</div></div>
+  <div class="city-item"><div class="city-name">Amsterdam</div><div class="city-role">European Cloud Infrastructure Node</div></div>
+</div>
+
+<!-- ════════════════════════════════════════════ SECTIONS -->
+<div class="wrap">
+
+<!-- §01 OVERVIEW -->
+<section class="sec">
+  <div class="slabel">Section 01</div>
+  <h2 class="sh">An Ecosystem-Embedded Platform, Not a General-Purpose Chatbot</h2>
+  <p class="p">Tencent AI does not refer to a single model or a discrete AI product. It describes the comprehensive integration of artificial intelligence capabilities across the full breadth of Tencent Holdings' digital services — a technology conglomerate founded in 1998 and headquartered in Shenzhen, China, that operates one of the most expansive platform ecosystems in the world. Tencent's portfolio spans social communication, digital payments, online gaming, cloud computing, media streaming, healthcare services, and enterprise software. Across all of these domains, AI functions not as a standalone offering but as an embedded intelligence layer — enhancing, personalising, moderating, and automating the services that hundreds of millions of users engage with as a matter of daily routine.</p>
+  <p class="p">This structural characteristic — AI as infrastructure rather than product — is the defining analytical feature of Tencent's approach and the primary reason its AI capabilities achieve scale that no discrete AI application could independently match. Tencent does not need to convince users to adopt an AI platform. It delivers AI capabilities through platforms users already inhabit, making AI adoption a consequence of existing user behaviour rather than a deliberate consumer decision. This is, in the most precise analytical sense, an ecosystem-embedded AI strategy.</p>
+  <div class="hl"><p>Tencent AI reaches more than a billion users without a single prominent AI product launch. The platform's scale is a function of ecosystem depth and institutional integration — not of model capability or consumer marketing.</p></div>
+  <p class="p" style="font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);font-style:italic;">Figure: Ecosystem-based AI platforms and super-app integration in China — showing how Tencent AI is embedded across social, payment, cloud, and entertainment services.</p>
+</section>
+
+<!-- §02 SUPER-APP INTEGRATION -->
+<section class="sec">
+  <div class="slabel">Section 02</div>
+  <h2 class="sh">Super-App Integration as the Core Differentiation</h2>
+  <p class="p">Tencent's AI strategy is anchored in WeChat — a super-application that functions not merely as a messaging platform but as an operating layer for digital life in China. With more than 1.3 billion monthly active users, WeChat encompasses messaging, voice and video calling, social media, payments, mini-programmes (an embedded application framework hosting millions of services), business communication, and government service delivery. AI is woven through each of these functions: natural language processing enables intelligent message filtering and smart reply suggestions; recommendation algorithms personalise content feeds and mini-programme discovery; fraud detection and behavioural analysis underpin the safety of WeChat Pay transactions; and automated customer service systems manage the enormous volume of queries generated by the platform's commercial activity.</p>
+  <p class="p">Beyond WeChat, Tencent's AI capabilities extend into its gaming ecosystem — where AI is used for player behaviour analysis, anti-cheating systems, and adaptive difficulty mechanisms — and into Tencent Video, where recommendation engines drive content discovery for hundreds of millions of viewers. Tencent Cloud provides AI-as-a-service capabilities to enterprise clients, offering tools for natural language processing, computer vision, and industry-specific intelligent systems across sectors including healthcare, retail, and financial services. The cumulative effect of this embedded integration is an AI deployment footprint that dwarfs any standalone AI application in user reach, data scale, and daily usage frequency.</p>
+
+  <div class="three-col">
+    <div class="card">
+      <div class="card-icon ic-jade">💬</div>
+      <div class="card-t">WeChat Messaging &amp; Social</div>
+      <p class="card-p">AI-powered smart replies, content moderation at scale, personalised feed curation, and spam detection embedded invisibly into a platform with 1.3 billion monthly active users.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon ic-gold">💳</div>
+      <div class="card-t">WeChat Pay &amp; Financial AI</div>
+      <p class="card-p">Real-time fraud detection, behavioural risk scoring, identity verification, and personalised financial product recommendations embedded within China's second-largest digital payments system.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon ic-dim">🎮</div>
+      <div class="card-t">Gaming &amp; Content Ecosystems</div>
+      <p class="card-p">Anti-cheating algorithms, adaptive game mechanics, and content recommendation systems deployed across Tencent's portfolio of globally leading gaming and video streaming platforms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- §03 USERS -->
+<section class="sec">
+  <div class="slabel">Section 03</div>
+  <h2 class="sh">Primary Users and Everyday Use Cases</h2>
+  <p class="p">Tencent AI's primary user base is not a segment of technically sophisticated early adopters or professional knowledge workers self-selecting into a new tool. It is, rather, the entire active user population of China's most widely used digital platform ecosystem — consumers managing daily communication, payments, entertainment, and commerce through WeChat and associated Tencent services; enterprises purchasing cloud and AI capabilities from Tencent Cloud; and public and semi-public institutions deploying AI-enabled systems in healthcare, education, and public administration through partnerships with Tencent.</p>
+  <p class="p">In everyday life, AI delivered through Tencent's platforms appears in the personalisation of content recommendations, the instantaneous processing of payment transactions, the identification of misinformation and policy-violating content at the platform scale, the automation of customer service interactions for businesses operating through WeChat's mini-programme framework, and the intelligent adaptation of healthcare service pathways on platforms such as Tencent Health. Users in most cases are unaware that they are interacting with AI systems — which is precisely the analytical point. Tencent AI reaches users indirectly and at enormous scale through the ambient embedding of intelligence in services they use regardless of any preference for AI.</p>
+</section>
+
+<!-- §04 DISTRIBUTION -->
+<section class="sec">
+  <div class="slabel">Section 04</div>
+  <h2 class="sh">A Closed-Loop Distribution System Built on Platform Ownership</h2>
+  <p class="p">Tencent's distribution strategy for AI capabilities is structured around the ownership of the distribution infrastructure itself. Unlike Western AI platforms that must build developer ecosystems, compete for enterprise procurement, or attract consumer adoption through marketing, Tencent does not distribute AI as a separate product. It distributes AI as an upgrade to platforms its users are already locked into — an approach that eliminates user acquisition cost and converts existing platform dependency into automatic AI adoption.</p>
+  <p class="p">WeChat's closed-loop architecture — in which social interaction, payments, content discovery, and service access all occur within a single integrated environment — ensures that AI enhancements introduced to any one component benefit from the full engagement depth of the platform. Tencent Cloud provides a separate enterprise distribution channel, through which businesses access AI capabilities via standard cloud service agreements, integrating language models, computer vision tools, and industry AI systems into their own operations without requiring a direct relationship with Tencent's AI research organisation.</p>
+  <div class="hl"><p>The contrast with Western AI distribution models is structural rather than incidental. ChatGPT must compete for user attention. Perplexity must displace habitual search behaviour. Tencent AI simply needs existing users to continue using WeChat — and in doing so, they consume AI at the scale of the platform itself.</p></div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- ECOSYSTEM DIAGRAM — between sections -->
+<div class="wrap">
+<section class="sec">
+  <div class="slabel">Section 04 · Visual</div>
+  <h2 class="sh" style="margin-bottom:12px">Tencent AI Ecosystem Map</h2>
+  <div class="eco">
+    <div class="eco-title">AI Embedded Across the Tencent Platform Ecosystem</div>
+    <div class="eco-center-row">
+      <div class="eco-hub">
+        <div class="eco-hub-icon">💬</div>
+        <div class="eco-hub-name">WECHAT</div>
+        <div class="eco-hub-sub">Core Distribution Layer</div>
+      </div>
+    </div>
+    <div class="eco-connector"></div>
+    <div class="eco-nodes">
+      <div class="eco-node">
+        <div class="eco-node-icon">🏦</div>
+        <div class="eco-node-name">WeChat Pay</div>
+        <div class="eco-node-desc">AI fraud detection, risk scoring, and payment intelligence</div>
+      </div>
+      <div class="eco-node">
+        <div class="eco-node-icon">☁️</div>
+        <div class="eco-node-name">Tencent Cloud</div>
+        <div class="eco-node-desc">Enterprise AI services, model hosting, and industrial AI deployment</div>
+      </div>
+      <div class="eco-node">
+        <div class="eco-node-icon">🎮</div>
+        <div class="eco-node-name">Gaming Platforms</div>
+        <div class="eco-node-desc">Anti-cheat AI, player behaviour analysis, and adaptive game systems</div>
+      </div>
+      <div class="eco-node">
+        <div class="eco-node-icon">🏥</div>
+        <div class="eco-node-name">Healthcare &amp; Gov</div>
+        <div class="eco-node-desc">Tencent Health AI, telemedicine, and public-sector digital services</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PULL QUOTE -->
+<div class="pq-full">
+  <blockquote>
+    <p>"Tencent AI's adoption is not driven by users choosing an AI product — it is driven by users continuing to inhabit an ecosystem that has quietly become intelligent. The scale is institutional, not aspirational."</p>
+  </blockquote>
+  <cite>AI Platform Strategy — Comparative Case Study Series, 2026</cite>
+</div>
+
+<div class="wrap">
+
+<!-- §05 INSTITUTIONAL ALIGNMENT -->
+<section class="sec">
+  <div class="slabel">Section 05</div>
+  <h2 class="sh">Institutional and Policy Alignment</h2>
+  <p class="p">Tencent's AI strategy operates in close alignment with China's national digital infrastructure policies and its broader ambitions for domestic AI leadership. China's Next Generation Artificial Intelligence Development Plan, issued in 2017, identified AI as a strategic priority and designated specific technology companies — including Tencent — as national AI champions with responsibilities in defined sectors. Tencent was specifically designated as a lead organisation for AI applications in social governance and the medical imaging domain, establishing a formal link between its commercial AI development and national policy objectives.</p>
+  <p class="p">This institutional alignment enables a form of scaled deployment that no market-driven mechanism could produce independently. When AI adoption is endorsed at the national policy level and supported by coordination between government bodies and leading platform companies, the resulting deployment curves are categorically different from those produced by voluntary consumer adoption in competitive open markets. Data governance frameworks in China, including the Cybersecurity Law and the Data Security Law, impose data localisation requirements that structurally disadvantage foreign AI platforms while creating a protected operating environment for domestic providers such as Tencent that have built compliant infrastructure. The regulatory architecture that foreign platforms experience as a barrier is, for Tencent, a competitive advantage.</p>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-icon ic-jade">🏛️</div>
+      <div class="card-t">National AI Champion Status</div>
+      <p class="card-p">Designated by the State Council as a national AI champion for social governance and medical imaging applications, Tencent's AI development is aligned with — and partially resourced by — national strategic priorities rather than driven solely by commercial market demand.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon ic-gold">🔒</div>
+      <div class="card-t">Regulatory Architecture as Competitive Moat</div>
+      <p class="card-p">Data localisation requirements, content governance obligations, and platform licensing frameworks that constrain foreign AI providers are structural features of Tencent's operating environment — requirements it has built into its infrastructure and that foreign competitors must build from scratch before they can legally operate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- §06 BUSINESS MODEL -->
+<section class="sec">
+  <div class="slabel">Section 06</div>
+  <h2 class="sh">Business Model and Investment Strategy</h2>
+  <p class="p">Tencent AI is funded and monetised through several complementary mechanisms that reflect the conglomerate structure of its parent company rather than the product-centric revenue models of standalone AI platforms. Within WeChat and its associated services, AI functions as a productivity and engagement layer whose returns are captured through advertising revenue, payment transaction fees, and the retention of the user base that supports both. AI improvements to content recommendation increase time spent on platform, which increases advertising yield. AI-enhanced fraud detection reduces payment losses, improving the economics of WeChat Pay. These indirect monetisation mechanisms aggregate at enormous scale across a platform with more than a billion active users.</p>
+  <p class="p">Tencent Cloud provides a more directly attributable AI revenue stream, pricing enterprise AI capabilities through cloud service contracts and API consumption models. Tencent's investment strategy extends its AI footprint beyond its own platform through strategic minority investments in AI research companies, autonomous systems startups, and healthcare AI firms — a portfolio approach that provides exposure to emerging AI capabilities without requiring Tencent to develop all of them internally. This investment-driven model reflects a long-term orientation toward platform control and ecosystem expansion rather than the pursuit of near-term AI product revenue.</p>
+</section>
+
+<!-- §07 ADOPTION -->
+<section class="sec">
+  <div class="slabel">Section 07</div>
+  <h2 class="sh">Market Adoption and Growth Pattern</h2>
+  <p class="p">Tencent AI's strongest and most structurally durable adoption is concentrated within China's domestic digital economy, where the combination of platform ubiquity, regulatory alignment, and institutional coordination creates conditions for AI deployment that are not replicable in open Western markets. Within finance, communication, entertainment, and public services, Tencent's AI capabilities operate at a scale and depth of integration that no competing platform — domestic or international — has matched within the Chinese context.</p>
+  <p class="p">Internationally, Tencent's expansion strategy does not rely on exporting WeChat or its AI capabilities as consumer products in Western markets. Instead, Tencent extends its platform reach through gaming acquisitions — owning significant stakes in companies including Riot Games, Epic Games, and Ubisoft — through Tencent Cloud's expansion across Southeast Asia, the Middle East, and parts of Latin America, and through partnership structures in developing markets where Tencent's infrastructure investment provides a basis for AI capability deployment. This internationalisation model exports platform infrastructure rather than consumer AI brands — a pattern consistent with Tencent's overall strategic logic of reaching users through platforms they already depend on rather than through direct AI product competition.</p>
+</section>
+
+<!-- §08 CONSTRAINTS -->
+<section class="sec">
+  <div class="slabel">Section 08</div>
+  <h2 class="sh">Constraints and Structural Limitations</h2>
+  <p class="p">Tencent AI's primary structural constraint is the geographic specificity of its adoption advantages. The institutional coordination, regulatory architecture, and platform lock-in that drive Tencent's AI deployment within China do not replicate in open Western markets, where data governance requirements differ, platform dominance of the kind WeChat achieves is either absent or actively contested by regulators, and consumer AI adoption is driven by product choice rather than platform dependency. In European and North American markets, Tencent's AI capabilities are essentially invisible to mainstream users, who have no reason to engage with WeChat and no exposure to the AI systems it embeds.</p>
+  <p class="p">Within China, Tencent faces sustained competition from Alibaba and Baidu, both of which command comparable platform reach and similarly benefit from national AI champion designations and institutional coordination. The regulatory environment that protects Tencent from foreign competition also creates significant ongoing compliance obligations and subjects the company to periodic regulatory interventions — including the antitrust scrutiny that affected the broader Chinese technology sector from 2020 onwards — that can constrain investment, delay product launches, and reshape commercial strategy on short notice.</p>
+</section>
+
+<!-- §09 COMPARATIVE -->
+<section class="sec">
+  <div class="slabel">Section 09</div>
+  <h2 class="sh">Comparative Insight — Ecosystem-Driven AI in a Diversified Landscape</h2>
+
+  <div class="cmp-wrap">
+    <div class="cmp-head">
+      <div class="cmp-hc">Dimension</div>
+      <div class="cmp-hc">Tencent AI</div>
+      <div class="cmp-hc">ChatGPT</div>
+      <div class="cmp-hc">Perplexity / Grok</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-cell">Platform Model</div>
+      <div class="cmp-cell">Ecosystem-embedded AI — invisible to users</div>
+      <div class="cmp-cell">General-purpose AI product — user-chosen</div>
+      <div class="cmp-cell">Specialised AI service — search or social</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-cell">Distribution</div>
+      <div class="cmp-cell">Embedded in WeChat, Pay, Cloud, Gaming</div>
+      <div class="cmp-cell">Freemium web app + Azure + API</div>
+      <div class="cmp-cell">Browser extension / social platform feature</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-cell">Adoption Mechanism</div>
+      <div class="cmp-cell">Platform dependency — users have no alternative</div>
+      <div class="cmp-cell">Voluntary consumer and enterprise adoption</div>
+      <div class="cmp-cell">Search habit displacement / platform exposure</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-cell">Institutional Fit</div>
+      <div class="cmp-cell">China's coordinated digital economy — optimal</div>
+      <div class="cmp-cell">Open internet Western markets — optimal</div>
+      <div class="cmp-cell">Open internet markets — partial</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-cell">Why It Succeeds</div>
+      <div class="cmp-cell">Super-app dominance + state alignment + lock-in</div>
+      <div class="cmp-cell">Open APIs + cloud distribution + brand recognition</div>
+      <div class="cmp-cell">Niche capability + search or social platform access</div>
+    </div>
+    <div class="cmp-row">
+      <div class="cmp-cell">Western Market Reach</div>
+      <div class="cmp-cell">Negligible for AI — structural incompatibility</div>
+      <div class="cmp-cell">Dominant — architecture optimised for openness</div>
+      <div class="cmp-cell">Moderate — dependent on open internet access</div>
+    </div>
+  </div>
+
+  <p class="p">This comparison illustrates the core finding of the research series: Tencent AI's success and its limitations are both direct consequences of its structural alignment with China's centralised, coordination-intensive digital ecosystem. It performs optimally where super-apps dominate daily digital life, where state coordination shapes platform adoption, and where regulatory architecture privileges domestic incumbents. These conditions produce AI adoption at a scale that Western open-market models cannot replicate through product quality or marketing investment alone.</p>
+</section>
+
+<!-- §10 CONCLUSION -->
+<section class="sec">
+  <div class="slabel">Section 10</div>
+  <h2 class="sh">Analytical Conclusion</h2>
+  <p class="p">Tencent AI demonstrates, with greater clarity than any other platform examined in this research series, that the most consequential determinant of AI platform adoption is not the capability of the AI system itself, but the structural position of the platform within which it operates. Tencent does not compete for AI adoption. It inherits it — from the WeChat ecosystem that has become indispensable to daily communication, commerce, and public service access in China; from the institutional alignment that makes Tencent's AI development a component of national policy rather than a private product strategy; and from the regulatory architecture that ensures domestic incumbents face no meaningful foreign competition within the world's largest digital market.</p>
+  <p class="p">The implications for understanding AI platform success in comparative perspective are significant. Western AI platforms operating in open markets face the perpetual challenge of earning adoption through product quality, pricing, and distribution partnerships. Tencent AI operates in a context where adoption is structurally embedded in platform infrastructure and institutionally coordinated at the national level. These are not variations of the same competitive dynamic — they are categorically different models of how AI value is distributed and how AI adoption is produced. The technical capability of the AI systems involved is, in both cases, a secondary determinant of outcomes.</p>
+</section>
+
+</div><!-- /wrap -->
+
+<div class="viz"></div>
+
+<!-- ════════════════════════════════════════════ TAKEAWAY -->
+<section class="takeaway">
+  <div class="tk-label">Key Takeaway</div>
+  <p class="tk-text">Tencent AI's market success is primarily determined by its structural embedding within China's dominant super-app ecosystem — a position sustained by platform lock-in, state-aligned institutional coordination, and a regulatory architecture that simultaneously constrains foreign competitors and enables domestic AI deployment at a scale no standalone AI product could independently achieve.</p>
+  <div class="tag-row">
+    <span class="tag tg-j">Super-App = Automatic Distribution</span>
+    <span class="tag tg-g">State Alignment = Accelerated Scale</span>
+    <span class="tag tg-j">Regulation = Competitive Moat</span>
+    <span class="tag tg-m">Ecosystem Fit &gt; Technical Quality</span>
+  </div>
+</section>
+
+<div class="viz"></div>
+
+<!-- ════════════════════════════════════════════ FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="f-brand">AI Platform Gallery <span>· Case 07 · Chinese Series</span></div>
+    <div class="f-sub">Global AI Strategy · Ecosystem &amp; Market Adoption · February 2026</div>
+    <nav class="f-nav">
+      <a href="#">01 DeepSeek</a>
+      <a href="#">02 Huawei AI</a>
+      <a href="#">03 ChatGPT</a>
+      <a href="#">04 Perplexity</a>
+      <a href="#">05 Grok</a>
+      <a href="#">06 Claude</a>
+      <a href="#" class="on">07 Tencent AI</a>
+    </nav>
+  </div>
+  <div class="f-refs">
+    <strong>Sources</strong>
+    Tencent Holdings Ltd. (2023–2025). Annual reports and investor communications.<br>
+    State Council of China (2017). Next Generation AI Development Plan.<br>
+    Reuters / Financial Times (2024). Tencent Cloud revenue and AI investment reporting.<br>
+    Cyberspace Administration of China (2021–2023). Data governance framework legislation.<br>
+    McKinsey Global Institute (2024). China digital economy and AI deployment analysis.
+  </div>
+</footer>
+
+</body>
+</html>
